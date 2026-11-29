@@ -85,6 +85,13 @@
       "desc": "ستارلينك 17 11",
       "samerPart": 0,
       "detail": "خصم سامر"
+    },
+    {
+      "type": "samer_out",
+      "amt": 720,
+      "desc": "تحويل لأنمار بتاريخ 29-11",
+      "samerPart": 0,
+      "detail": "خصم سامر"
     }
   ]
 }
