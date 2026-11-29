@@ -158,6 +158,7 @@
             <input type="date" id="opDate" style="flex: 1; color-scheme: dark;">
         </label>
         <button class="btn-add" id="submitBtn" onclick="addEntry()">إضافة الحركة ومزامنتها</button>
+        <button id="cancelEditBtn" onclick="cancelEdit()" style="display: none; cursor: pointer;">إلغاء التعديل</button>
     </div>
 
     <div class="card" style="text-align: right;">
@@ -169,7 +170,7 @@
                     <th>البيان</th>
                     <th>المبلغ</th>
                     <th>التفصيل</th>
-                    <th>حذف</th>
+                    <th>تعديل / حذف</th>
                 </tr>
             </thead>
             <tbody id="logBody"></tbody>
@@ -323,7 +324,10 @@
                 <td>${e.desc || '-'}</td>
                 <td>${e.amt.toFixed(2)}</td>
                 <td>${e.detail}</td>
-                <td><button class="del-btn" onclick="removeEntry(${idx})">×</button></td>
+                <td style="white-space: nowrap;">
+                    <button class="del-btn" style="color: var(--accent);" title="تعديل" onclick="startEdit(${idx})">✎</button>
+                    <button class="del-btn" title="حذف" onclick="removeEntry(${idx})">×</button>
+                </td>
             `;
             tbody.appendChild(tr);
         });
@@ -346,18 +350,51 @@
         if (type === 'joint_in') detail = `مشترك (${samerPart} لسامر)`;
 
         const date = document.getElementById('opDate').value || todayISO();
-        appData.entries.push({ type, amt, desc, samerPart, detail, date });
+        const entry = { type, amt, desc, samerPart, detail, date };
+        if (editingIdx !== null) {
+            appData.entries[editingIdx] = entry; // تعديل الحركة في مكانها
+        } else {
+            appData.entries.push(entry);
+        }
+        resetForm();
         updateView();
         await syncToGitHub();
+    }
 
+    // ---- التعديل ----
+    let editingIdx = null; // رقم الحركة الجاري تعديلها، أو null عند الإضافة
+
+    function startEdit(index) {
+        const e = appData.entries[index];
+        editingIdx = index;
+        document.getElementById('opType').value = e.type;
+        toggleFields();
+        document.getElementById('amount').value = e.amt;
+        document.getElementById('samerShare').value = e.type === 'joint_in' ? e.samerPart : '';
+        document.getElementById('desc').value = e.desc || '';
+        document.getElementById('opDate').value = e.date || todayISO();
+        document.getElementById('submitBtn').innerText = 'حفظ التعديل ومزامنته';
+        document.getElementById('cancelEditBtn').style.display = 'block';
+        document.querySelector('.form').style.borderColor = 'var(--accent)';
+        document.querySelector('.form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetForm() {
+        editingIdx = null;
         document.getElementById('opDate').value = todayISO();
         document.getElementById('amount').value = '';
         document.getElementById('samerShare').value = '';
         document.getElementById('desc').value = '';
+        document.getElementById('submitBtn').innerText = 'إضافة الحركة ومزامنتها';
+        document.getElementById('cancelEditBtn').style.display = 'none';
+        document.querySelector('.form').style.borderColor = '';
     }
+
+    function cancelEdit() { resetForm(); }
 
     async function removeEntry(index) {
         if (!confirm('هل تريد حذف هذه الحركة؟')) return;
+        if (editingIdx !== null) resetForm(); // الحذف يغير أرقام الحركات، فنلغي أي تعديل مفتوح
         appData.entries.splice(index, 1);
         updateView();
         await syncToGitHub();
