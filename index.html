@@ -311,7 +311,12 @@
 
         const tbody = document.getElementById('logBody');
         tbody.innerHTML = '';
-        appData.entries.forEach((e, idx) => {
+        // العرض مرتب حسب تاريخ الحركة (الأقدم أولاً)؛ الترتيب المحفوظ في الملف لا يتغير
+        // ورقم الحركة الأصلي (idx) يبقى كما هو حتى يحذف زر × الحركة الصحيحة
+        const ordered = appData.entries
+            .map((e, idx) => ({ e, idx }))
+            .sort((a, b) => (a.e.date || '').localeCompare(b.e.date || '') || a.idx - b.idx);
+        ordered.forEach(({ e, idx }) => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td style="white-space: nowrap;">${formatDate(e.date)}</td>
