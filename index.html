@@ -153,6 +153,10 @@
         <input type="number" id="amount" placeholder="المبلغ الكلي بالدرهم" step="any">
         <input type="number" id="samerShare" placeholder="حصة سامر من المبلغ المشترك" step="any" style="display: none;">
         <input type="text" id="desc" placeholder="البيان / ملاحظة (اختياري)">
+        <label style="display: flex; align-items: center; gap: 8px; color: #94a3b8; font-size: 0.9rem;">
+            تاريخ الحركة
+            <input type="date" id="opDate" style="flex: 1; color-scheme: dark;">
+        </label>
         <button class="btn-add" id="submitBtn" onclick="addEntry()">إضافة الحركة ومزامنتها</button>
     </div>
 
@@ -161,6 +165,7 @@
         <table>
             <thead>
                 <tr>
+                    <th>التاريخ</th>
                     <th>البيان</th>
                     <th>المبلغ</th>
                     <th>التفصيل</th>
@@ -180,6 +185,19 @@
         const el = document.getElementById('status');
         el.innerText = text;
         if (color) el.style.color = color;
+    }
+
+    // تاريخ اليوم بالتوقيت المحلي بصيغة YYYY-MM-DD
+    function todayISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    // عرض التاريخ بصيغة يوم-شهر-سنة، و"-" للحركات القديمة بدون تاريخ
+    function formatDate(iso) {
+        if (!iso) return '-';
+        const [y, m, d] = iso.split('-');
+        return `${d}-${m}-${y}`;
     }
 
     function toggleFields() {
@@ -296,6 +314,7 @@
         appData.entries.forEach((e, idx) => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
+                <td style="white-space: nowrap;">${formatDate(e.date)}</td>
                 <td>${e.desc || '-'}</td>
                 <td>${e.amt.toFixed(2)}</td>
                 <td>${e.detail}</td>
@@ -321,10 +340,12 @@
         if (type === 'mahmoud_out') detail = 'خصم محمود';
         if (type === 'joint_in') detail = `مشترك (${samerPart} لسامر)`;
 
-        appData.entries.push({ type, amt, desc, samerPart, detail });
+        const date = document.getElementById('opDate').value || todayISO();
+        appData.entries.push({ type, amt, desc, samerPart, detail, date });
         updateView();
         await syncToGitHub();
 
+        document.getElementById('opDate').value = todayISO();
         document.getElementById('amount').value = '';
         document.getElementById('samerShare').value = '';
         document.getElementById('desc').value = '';
@@ -341,6 +362,7 @@
     document.getElementById('ghUsername').value = localStorage.getItem('gh_sync_u') || '';
     document.getElementById('ghRepo').value = localStorage.getItem('gh_sync_r') || '';
     document.getElementById('ghToken').value = localStorage.getItem('gh_sync_t') || '';
+    document.getElementById('opDate').value = todayISO();
 
     fetchFromGitHub();
 </script>
