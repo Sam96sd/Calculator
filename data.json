@@ -7,91 +7,104 @@
       "amt": 13,
       "desc": "",
       "samerPart": 0,
-      "detail": "لسامر"
+      "detail": "لسامر",
+      "date": "2026-09-21"
     },
     {
       "type": "mahmoud_out",
       "amt": 2239.5,
       "desc": "محمود سحب من سامر",
       "samerPart": 0,
-      "detail": "خصم محمود"
+      "detail": "خصم محمود",
+      "date": "2026-09-24"
     },
     {
       "type": "joint_in",
       "amt": 11013.31,
       "desc": "حوالة مشتركة من المرزوق وفي منها للمصممين",
       "samerPart": 6828.118,
-      "detail": "مشترك (6828.118 لسامر)"
+      "detail": "مشترك (6828.118 لسامر)",
+      "date": "2026-10-01"
     },
     {
       "type": "samer_in",
       "amt": 6832.7,
       "desc": "",
       "samerPart": 0,
-      "detail": "لسامر"
+      "detail": "لسامر",
+      "date": "2026-11-03"
     },
     {
       "type": "mahmoud_out",
       "amt": 4185.192,
       "desc": "في 1-10 سحب محمود مصاري من سامر",
       "samerPart": 0,
-      "detail": "خصم محمود"
+      "detail": "خصم محمود",
+      "date": "2026-11-03"
     },
     {
       "type": "samer_in",
       "amt": 199,
       "desc": "من محمد من بايبال",
       "samerPart": 0,
-      "detail": "لسامر"
+      "detail": "لسامر",
+      "date": "2026-11-03"
     },
     {
       "type": "samer_out",
       "amt": 380.93,
       "desc": "ستارلينك",
       "samerPart": 0,
-      "detail": "خصم سامر"
+      "detail": "خصم سامر",
+      "date": "2026-11-03"
     },
     {
       "type": "mahmoud_out",
       "amt": 1384,
       "desc": "تحويل 376 دولار",
       "samerPart": 0,
-      "detail": "خصم محمود"
+      "detail": "خصم محمود",
+      "date": "2026-11-03"
     },
     {
       "type": "samer_in",
       "amt": 2466.05,
       "desc": "مسحوب منهم دين محمود بضل عليه بس 300 + 61 جيميني يعني 361 دين توتال",
       "samerPart": 0,
-      "detail": "لسامر"
+      "detail": "لسامر",
+      "date": "2026-11-16"
     },
     {
       "type": "samer_out",
       "amt": 2175.28,
       "desc": "تصحيح: نقل من سامر لمحمود (دين محمود 361$ = 1324)",
       "samerPart": 0,
-      "detail": "خصم سامر"
+      "detail": "خصم سامر",
+      "date": "2026-11-16"
     },
     {
       "type": "mahmoud_in",
       "amt": 2175.28,
       "desc": "تصحيح: نقل من سامر لمحمود (دين محمود 361$ = 1324)",
       "samerPart": 0,
-      "detail": "لمحمود"
+      "detail": "لمحمود",
+      "date": "2026-11-16"
     },
     {
       "type": "samer_out",
       "amt": 360,
       "desc": "ستارلينك 17 11",
       "samerPart": 0,
-      "detail": "خصم سامر"
+      "detail": "خصم سامر",
+      "date": "2026-11-17"
     },
     {
       "type": "samer_out",
       "amt": 720,
       "desc": "تحويل لأنمار بتاريخ 29-11",
       "samerPart": 0,
-      "detail": "خصم سامر"
+      "detail": "خصم سامر",
+      "date": "2026-11-29"
     }
   ]
 }
