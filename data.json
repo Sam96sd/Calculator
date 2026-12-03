@@ -129,6 +129,14 @@
       "samerPart": 0,
       "detail": "لسامر",
       "date": "2026-12-03"
+    },
+    {
+      "type": "mahmoud_in",
+      "amt": 2648.448,
+      "desc": "تحويل 11",
+      "samerPart": 0,
+      "detail": "لمحمود",
+      "date": "2026-12-03"
     }
   ]
 }
