@@ -137,6 +137,14 @@
       "samerPart": 0,
       "detail": "لمحمود",
       "date": "2026-12-03"
+    },
+    {
+      "type": "mahmoud_out",
+      "amt": 550.5,
+      "desc": "بروحو لسامر",
+      "samerPart": 0,
+      "detail": "خصم محمود",
+      "date": "2026-12-03"
     }
   ]
 }
