@@ -109,6 +109,11 @@
             cursor: pointer;
             font-size: 1.1rem;
         }
+        .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .tabs button { cursor: pointer; font-weight: bold; background: var(--card); color: #94a3b8; }
+        .tabs button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+        .pane { display: flex; flex-direction: column; gap: 16px; }
+        .pane[hidden] { display: none; }
     </style>
 </head>
 <body>
@@ -127,6 +132,12 @@
         </div>
     </details>
 
+    <div class="tabs">
+        <button id="tabMain" onclick="showAccount('main')">محمد ومحمود</button>
+        <button id="tabYahya" onclick="showAccount('yahya')">يحيى</button>
+    </div>
+
+    <div class="pane" id="paneMain">
     <div class="cards">
         <div class="card total-card">
             <h3>التوتال الكلي في الحساب</h3>
@@ -176,6 +187,54 @@
             <tbody id="logBody"></tbody>
         </table>
     </div>
+    </div>
+
+    <!-- حساب يحيى: محفوظ في data-yahya.json، منفصل عن data.json -->
+    <div class="pane" id="paneYahya" hidden>
+        <div class="cards">
+            <div class="card total-card">
+                <h3>الباقي على يحيى بالليرة الجديدة</h3>
+                <div class="amount" id="ySypVal">-</div>
+            </div>
+            <div class="card total-card">
+                <h3>الباقي على يحيى بالدولار (إنترنت وستارلينك)</h3>
+                <div class="amount" id="yUsdVal">-</div>
+            </div>
+        </div>
+
+        <div class="form" id="yForm">
+            <select id="yType">
+                <option value="syp_pay">يحيى دفع لي بالليرة (-)</option>
+                <option value="usd_pay">يحيى دفع لي بالدولار / خصم له (-)</option>
+                <option value="usd_add">فاتورة إنترنت / ستارلينك بالدولار (+)</option>
+                <option value="syp_add">مبلغ جديد عليه بالليرة (+)</option>
+            </select>
+            <input type="number" id="yAmount" placeholder="المبلغ" step="any">
+            <input type="text" id="yDesc" placeholder="البيان / ملاحظة (اختياري)">
+            <label style="display: flex; align-items: center; gap: 8px; color: #94a3b8; font-size: 0.9rem;">
+                تاريخ الحركة
+                <input type="date" id="yDate" style="flex: 1; color-scheme: dark;">
+            </label>
+            <button class="btn-add" id="ySubmit" onclick="ySave()">إضافة الحركة ومزامنتها</button>
+            <button id="yCancel" onclick="yReset()" style="display: none; cursor: pointer;">إلغاء التعديل</button>
+        </div>
+
+        <div class="card" style="text-align: right;">
+            <h3 style="margin: 0 0 8px;">سجل حركات يحيى</h3>
+            <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>البيان</th>
+                        <th>المبلغ</th>
+                        <th>الباقي</th>
+                    </tr>
+                </thead>
+                <tbody id="yLog"></tbody>
+            </table>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -217,6 +276,7 @@
         localStorage.setItem('gh_sync_t', t);
         document.getElementById('configSection').removeAttribute('open');
         fetchFromGitHub();
+        yFetch();
     }
 
     // جلب البيانات من ملف data.json عبر API
@@ -406,7 +466,184 @@
     document.getElementById('ghToken').value = localStorage.getItem('gh_sync_t') || '';
     document.getElementById('opDate').value = todayISO();
 
-    fetchFromGitHub();
+    // ---- حساب يحيى ----
+    const Y_FILE = 'data-yahya.json';
+    let yData = null; // يبقى null حتى ينجح التحميل، فلا يُحفظ شيء فوق بيانات لم تُقرأ
+    let ySha = '';
+    let yEditIdx = null;
+    let yBusy = false;
+
+    function showAccount(name) {
+        const yahya = name === 'yahya';
+        document.getElementById('paneMain').hidden = yahya;
+        document.getElementById('paneYahya').hidden = !yahya;
+        document.getElementById('tabMain').classList.toggle('active', !yahya);
+        document.getElementById('tabYahya').classList.toggle('active', yahya);
+        localStorage.setItem('calc_account', yahya ? 'yahya' : 'main');
+    }
+
+    const yCurrency = type => type.startsWith('usd') ? 'usd' : 'syp';
+    const ySign = type => type.endsWith('_add') ? 1 : -1;
+
+    function yMoney(value, currency) {
+        const n = (Math.round(value * 100) / 100).toLocaleString('en-US',
+            { minimumFractionDigits: currency === 'usd' ? 2 : 0, maximumFractionDigits: 2 });
+        return currency === 'usd' ? n + ' $' : n + ' ل.س';
+    }
+
+    function yRequest(method, body) {
+        const u = localStorage.getItem('gh_sync_u');
+        const r = localStorage.getItem('gh_sync_r');
+        const t = localStorage.getItem('gh_sync_t');
+        if (!u || !r || !t) return null;
+        return fetch(`https://api.github.com/repos/${u}/${r}/contents/${Y_FILE}`, {
+            method,
+            headers: {
+                'Authorization': `Bearer ${t}`,
+                'Accept': 'application/vnd.github.v3+json',
+                'Content-Type': 'application/json'
+            },
+            body: body ? JSON.stringify(body) : undefined
+        });
+    }
+
+    async function yFetch() {
+        const req = yRequest('GET');
+        if (!req) return; // رسالة الإعدادات تظهر من fetchFromGitHub
+        try {
+            const res = await req;
+            if (!res.ok) throw new Error('فشل تحميل حساب يحيى');
+            const json = await res.json();
+            yData = JSON.parse(decodeURIComponent(escape(atob(json.content))));
+            ySha = json.sha;
+            yRender();
+        } catch (err) {
+            setStatus('❌ خطأ: ' + err.message, 'var(--danger)');
+        }
+    }
+
+    // يحفظ نسخة جديدة، ولا يغيّر المعروض إلا بعد نجاح الحفظ
+    async function yCommit(entries) {
+        if (yBusy) return false;
+        yBusy = true;
+        document.getElementById('ySubmit').disabled = true;
+        setStatus('جاري حفظ حساب يحيى على GitHub...', 'var(--accent)');
+        try {
+            const next = { ...yData, entries };
+            const res = await yRequest('PUT', {
+                message: 'تحديث حساب يحيى من التطبيق',
+                content: btoa(unescape(encodeURIComponent(JSON.stringify(next, null, 2)))),
+                sha: ySha
+            });
+            if (!res || !res.ok) throw new Error('لم تُحفظ الحركة. حدّث الصفحة ثم أعد المحاولة');
+            ySha = (await res.json()).content.sha;
+            yData = next;
+            yReset();
+            yRender();
+            setStatus('✓ تم حفظ حساب يحيى على GitHub', 'var(--success)');
+            return true;
+        } catch (err) {
+            setStatus('❌ خطأ في الحفظ: ' + err.message, 'var(--danger)');
+            return false;
+        } finally {
+            yBusy = false;
+            document.getElementById('ySubmit').disabled = false;
+        }
+    }
+
+    function yRender() {
+        const left = { syp: yData.baseSyp, usd: yData.baseUsd };
+        const tbody = document.getElementById('yLog');
+        tbody.innerHTML = '';
+
+        function addRow(date, desc, amount, rest, idx) {
+            const tr = document.createElement('tr');
+            [desc || '-', amount, rest].forEach((text, i) => {
+                const td = document.createElement('td');
+                td.textContent = text;
+                if (i > 0) { td.dir = 'ltr'; td.style.textAlign = 'right'; td.style.whiteSpace = 'nowrap'; }
+                if (i === 0 && date) {
+                    const small = document.createElement('div');
+                    small.textContent = formatDate(date);
+                    small.style.cssText = 'color: #94a3b8; font-size: 0.75rem; white-space: nowrap;';
+                    td.appendChild(small);
+                }
+                tr.appendChild(td);
+            });
+            const actions = document.createElement('div');
+            if (idx !== null) actions.innerHTML = `
+                <button class="del-btn" style="color: var(--accent);" title="تعديل" onclick="yEdit(${idx})">✎</button>
+                <button class="del-btn" title="حذف" onclick="yRemove(${idx})">×</button>`;
+            tr.lastChild.appendChild(actions); // الأزرار تحت الباقي حتى يتسع الجدول لشاشة الموبايل
+            tbody.appendChild(tr);
+        }
+
+        addRow(yData.baseDate, 'رصيد البداية (حصتي الثلثان)', '', yMoney(left.syp, 'syp'), null);
+        addRow(yData.baseDate, 'رصيد البداية (إنترنت)', '', yMoney(left.usd, 'usd'), null);
+
+        // الحركة التي بلا تاريخ تبقى بعد الحركة التي قبلها في الملف
+        let lastDate = '';
+        yData.entries
+            .map((e, idx) => ({ e, idx, key: lastDate = e.date || lastDate }))
+            .sort((a, b) => a.key.localeCompare(b.key) || a.idx - b.idx)
+            .forEach(({ e, idx }) => {
+                const c = yCurrency(e.type);
+                left[c] += ySign(e.type) * e.amt;
+                addRow(e.date, e.desc, (ySign(e.type) > 0 ? '+' : '-') + yMoney(e.amt, c), yMoney(left[c], c), idx);
+            });
+
+        document.getElementById('ySypVal').innerText = yMoney(left.syp, 'syp');
+        document.getElementById('yUsdVal').innerText = yMoney(left.usd, 'usd');
+    }
+
+    async function ySave() {
+        if (!yData) return alert('لم يتم تحميل حساب يحيى بعد');
+        const amt = parseFloat(document.getElementById('yAmount').value);
+        if (isNaN(amt) || amt <= 0) return alert('يرجى إدخال مبلغ صالح');
+        const entry = {
+            type: document.getElementById('yType').value,
+            amt,
+            desc: document.getElementById('yDesc').value.trim(),
+            // عند التعديل يبقى التاريخ الفارغ فارغاً
+            date: document.getElementById('yDate').value || (yEditIdx === null ? todayISO() : '')
+        };
+        const entries = yData.entries.slice();
+        if (yEditIdx !== null) entries[yEditIdx] = entry; else entries.push(entry);
+        await yCommit(entries);
+    }
+
+    function yEdit(index) {
+        if (yBusy) return;
+        const e = yData.entries[index];
+        yEditIdx = index;
+        document.getElementById('yType').value = e.type;
+        document.getElementById('yAmount').value = e.amt;
+        document.getElementById('yDesc').value = e.desc || '';
+        document.getElementById('yDate').value = e.date || '';
+        document.getElementById('ySubmit').innerText = 'حفظ التعديل ومزامنته';
+        document.getElementById('yCancel').style.display = 'block';
+        document.getElementById('yForm').style.borderColor = 'var(--accent)';
+        document.getElementById('yForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function yReset() {
+        yEditIdx = null;
+        document.getElementById('yAmount').value = '';
+        document.getElementById('yDesc').value = '';
+        document.getElementById('yDate').value = todayISO();
+        document.getElementById('ySubmit').innerText = 'إضافة الحركة ومزامنتها';
+        document.getElementById('yCancel').style.display = 'none';
+        document.getElementById('yForm').style.borderColor = '';
+    }
+
+    async function yRemove(index) {
+        if (yBusy || !confirm('هل تريد حذف هذه الحركة من حساب يحيى؟')) return;
+        await yCommit(yData.entries.filter((_, i) => i !== index));
+    }
+
+    yReset();
+    showAccount(localStorage.getItem('calc_account') || 'main');
+    fetchFromGitHub().then(yFetch);
 </script>
 </body>
 </html>
