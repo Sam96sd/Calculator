@@ -1,206 +1,218 @@
 {
-  "baseSamer": 24668.28,
-  "baseMahmoud": 124.22,
-  "entries": [
+  "baseSamer": 44040.84,
+  "baseMahmoud": 0,
+  "baseDebtUsd": 58.89,
+  "baseDate": "2026-12-31",
+  "entries": [],
+  "archive": [
     {
-      "type": "samer_in",
-      "amt": 13,
-      "desc": "",
-      "samerPart": 0,
-      "detail": "لسامر",
-      "date": "2026-09-21"
-    },
-    {
-      "type": "mahmoud_out",
-      "amt": 2239.5,
-      "desc": "محمود سحب من سامر",
-      "samerPart": 0,
-      "detail": "خصم محمود",
-      "date": "2026-09-24"
-    },
-    {
-      "type": "joint_in",
-      "amt": 11013.31,
-      "desc": "حوالة مشتركة من المرزوق وفي منها للمصممين",
-      "samerPart": 6828.118,
-      "detail": "مشترك (6828.118 لسامر)",
-      "date": "2026-10-01"
-    },
-    {
-      "type": "samer_in",
-      "amt": 6832.7,
-      "desc": "",
-      "samerPart": 0,
-      "detail": "لسامر",
-      "date": "2026-11-03"
-    },
-    {
-      "type": "mahmoud_out",
-      "amt": 4185.192,
-      "desc": "في 1-10 سحب محمود مصاري من سامر",
-      "samerPart": 0,
-      "detail": "خصم محمود",
-      "date": "2026-11-03"
-    },
-    {
-      "type": "samer_in",
-      "amt": 199,
-      "desc": "من محمد من بايبال",
-      "samerPart": 0,
-      "detail": "لسامر",
-      "date": "2026-11-03"
-    },
-    {
-      "type": "samer_out",
-      "amt": 380.93,
-      "desc": "ستارلينك",
-      "samerPart": 0,
-      "detail": "خصم سامر",
-      "date": "2026-11-03"
-    },
-    {
-      "type": "mahmoud_out",
-      "amt": 1384,
-      "desc": "تحويل 376 دولار",
-      "samerPart": 0,
-      "detail": "خصم محمود",
-      "date": "2026-11-03"
-    },
-    {
-      "type": "samer_in",
-      "amt": 2466.05,
-      "desc": "مسحوب منهم دين محمود بضل عليه بس 300 + 61 جيميني يعني 361 دين توتال",
-      "samerPart": 0,
-      "detail": "لسامر",
-      "date": "2026-11-16"
-    },
-    {
-      "type": "samer_out",
-      "amt": 2175.28,
-      "desc": "تصحيح: نقل من سامر لمحمود (دين محمود 361$ = 1324)",
-      "samerPart": 0,
-      "detail": "خصم سامر",
-      "date": "2026-11-16"
-    },
-    {
-      "type": "mahmoud_in",
-      "amt": 2175.28,
-      "desc": "تصحيح: نقل من سامر لمحمود (دين محمود 361$ = 1324)",
-      "samerPart": 0,
-      "detail": "لمحمود",
-      "date": "2026-11-16"
-    },
-    {
-      "type": "samer_out",
-      "amt": 380,
-      "desc": "ستارلينك",
-      "samerPart": 0,
-      "detail": "خصم سامر",
-      "date": "2026-11-17"
-    },
-    {
-      "type": "samer_out",
-      "amt": 720,
-      "desc": "تحويل لأنمار",
-      "samerPart": 0,
-      "detail": "خصم سامر",
-      "date": "2026-11-29"
-    },
-    {
-      "type": "samer_out",
-      "amt": 1850,
-      "desc": "تحويل لأنمار حق دهب وفضة",
-      "samerPart": 0,
-      "detail": "خصم سامر",
-      "date": "2026-11-18"
-    },
-    {
-      "type": "samer_out",
-      "amt": 3711.5,
-      "desc": "تحويل ألف دولار",
-      "samerPart": 0,
-      "detail": "خصم سامر",
-      "date": "2026-11-30"
-    },
-    {
-      "type": "samer_in",
-      "amt": 6106.752,
-      "desc": "راتب 11 1650 و20 و4",
-      "samerPart": 0,
-      "detail": "لسامر",
-      "date": "2026-12-03"
-    },
-    {
-      "type": "mahmoud_in",
-      "amt": 2648.448,
-      "desc": "تحويل 11",
-      "samerPart": 0,
-      "detail": "لمحمود",
-      "date": "2026-12-03"
-    },
-    {
-      "type": "mahmoud_out",
-      "amt": 550.5,
-      "desc": "بروحو لسامر",
-      "samerPart": 0,
-      "detail": "خصم محمود",
-      "date": "2026-12-03"
-    },
-    {
-      "type": "samer_in",
-      "amt": 550.5,
-      "desc": "من محمود قيمة 150",
-      "samerPart": 0,
-      "detail": "لسامر",
-      "date": "2026-12-03"
-    },
-    {
-      "type": "samer_in",
-      "amt": 1,
-      "desc": "لليوم رح يسحب محمود 2,097.6 درهم وبضل عليه دين الي 61 دولار وبس الحساب هاد كلو الي",
-      "samerPart": 0,
-      "detail": "لسامر",
-      "date": "2026-12-03"
-    },
-    {
-      "type": "samer_out",
-      "amt": 1200,
-      "desc": "لانمار",
-      "samerPart": 0,
-      "detail": "خصم سامر",
-      "date": "2026-12-10"
-    },
-    {
-      "type": "mahmoud_out",
-      "amt": 247,
-      "desc": "لانمار من محمود بدو ياهن سامر بصير بدي من محمود 148  دولار",
-      "samerPart": 0,
-      "detail": "خصم محمود",
-      "date": "2026-12-22"
-    },
-    {
-      "type": "samer_out",
-      "amt": 3711.5,
-      "desc": "تحويل ألف دولار لسوريا",
-      "samerPart": 0,
-      "detail": "خصم سامر",
-      "date": "2026-12-29"
-    },
-    {
-      "type": "mahmoud_in",
-      "amt": 2564.544,
-      "desc": "تحويل راتب شهر 12",
-      "samerPart": 0,
-      "detail": "لمحمود",
-      "date": "2026-12-31"
-    },
-    {
-      "type": "samer_in",
-      "amt": 12125.956,
-      "desc": "حوالة راتب شهر 12",
-      "samerPart": 0,
-      "detail": "لسامر",
-      "date": "2026-12-31"
+      "closedOn": "2026-12-31",
+      "baseSamer": 24668.28,
+      "baseMahmoud": 124.22,
+      "finalSamer": 45662.15,
+      "finalMahmoud": 3091.49,
+      "entries": [
+        {
+          "type": "samer_in",
+          "amt": 13,
+          "desc": "",
+          "samerPart": 0,
+          "detail": "لسامر",
+          "date": "2026-09-21"
+        },
+        {
+          "type": "mahmoud_out",
+          "amt": 2239.5,
+          "desc": "محمود سحب من سامر",
+          "samerPart": 0,
+          "detail": "خصم محمود",
+          "date": "2026-09-24"
+        },
+        {
+          "type": "joint_in",
+          "amt": 11013.31,
+          "desc": "حوالة مشتركة من المرزوق وفي منها للمصممين",
+          "samerPart": 6828.118,
+          "detail": "مشترك (6828.118 لسامر)",
+          "date": "2026-10-01"
+        },
+        {
+          "type": "samer_in",
+          "amt": 6832.7,
+          "desc": "",
+          "samerPart": 0,
+          "detail": "لسامر",
+          "date": "2026-11-03"
+        },
+        {
+          "type": "mahmoud_out",
+          "amt": 4185.192,
+          "desc": "في 1-10 سحب محمود مصاري من سامر",
+          "samerPart": 0,
+          "detail": "خصم محمود",
+          "date": "2026-11-03"
+        },
+        {
+          "type": "samer_in",
+          "amt": 199,
+          "desc": "من محمد من بايبال",
+          "samerPart": 0,
+          "detail": "لسامر",
+          "date": "2026-11-03"
+        },
+        {
+          "type": "samer_out",
+          "amt": 380.93,
+          "desc": "ستارلينك",
+          "samerPart": 0,
+          "detail": "خصم سامر",
+          "date": "2026-11-03"
+        },
+        {
+          "type": "mahmoud_out",
+          "amt": 1384,
+          "desc": "تحويل 376 دولار",
+          "samerPart": 0,
+          "detail": "خصم محمود",
+          "date": "2026-11-03"
+        },
+        {
+          "type": "samer_in",
+          "amt": 2466.05,
+          "desc": "مسحوب منهم دين محمود بضل عليه بس 300 + 61 جيميني يعني 361 دين توتال",
+          "samerPart": 0,
+          "detail": "لسامر",
+          "date": "2026-11-16"
+        },
+        {
+          "type": "samer_out",
+          "amt": 2175.28,
+          "desc": "تصحيح: نقل من سامر لمحمود (دين محمود 361$ = 1324)",
+          "samerPart": 0,
+          "detail": "خصم سامر",
+          "date": "2026-11-16"
+        },
+        {
+          "type": "mahmoud_in",
+          "amt": 2175.28,
+          "desc": "تصحيح: نقل من سامر لمحمود (دين محمود 361$ = 1324)",
+          "samerPart": 0,
+          "detail": "لمحمود",
+          "date": "2026-11-16"
+        },
+        {
+          "type": "samer_out",
+          "amt": 380,
+          "desc": "ستارلينك",
+          "samerPart": 0,
+          "detail": "خصم سامر",
+          "date": "2026-11-17"
+        },
+        {
+          "type": "samer_out",
+          "amt": 720,
+          "desc": "تحويل لأنمار",
+          "samerPart": 0,
+          "detail": "خصم سامر",
+          "date": "2026-11-29"
+        },
+        {
+          "type": "samer_out",
+          "amt": 1850,
+          "desc": "تحويل لأنمار حق دهب وفضة",
+          "samerPart": 0,
+          "detail": "خصم سامر",
+          "date": "2026-11-18"
+        },
+        {
+          "type": "samer_out",
+          "amt": 3711.5,
+          "desc": "تحويل ألف دولار",
+          "samerPart": 0,
+          "detail": "خصم سامر",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "samer_in",
+          "amt": 6106.752,
+          "desc": "راتب 11 1650 و20 و4",
+          "samerPart": 0,
+          "detail": "لسامر",
+          "date": "2026-12-03"
+        },
+        {
+          "type": "mahmoud_in",
+          "amt": 2648.448,
+          "desc": "تحويل 11",
+          "samerPart": 0,
+          "detail": "لمحمود",
+          "date": "2026-12-03"
+        },
+        {
+          "type": "mahmoud_out",
+          "amt": 550.5,
+          "desc": "بروحو لسامر",
+          "samerPart": 0,
+          "detail": "خصم محمود",
+          "date": "2026-12-03"
+        },
+        {
+          "type": "samer_in",
+          "amt": 550.5,
+          "desc": "من محمود قيمة 150",
+          "samerPart": 0,
+          "detail": "لسامر",
+          "date": "2026-12-03"
+        },
+        {
+          "type": "samer_in",
+          "amt": 1,
+          "desc": "لليوم رح يسحب محمود 2,097.6 درهم وبضل عليه دين الي 61 دولار وبس الحساب هاد كلو الي",
+          "samerPart": 0,
+          "detail": "لسامر",
+          "date": "2026-12-03"
+        },
+        {
+          "type": "samer_out",
+          "amt": 1200,
+          "desc": "لانمار",
+          "samerPart": 0,
+          "detail": "خصم سامر",
+          "date": "2026-12-10"
+        },
+        {
+          "type": "mahmoud_out",
+          "amt": 247,
+          "desc": "لانمار من محمود بدو ياهن سامر بصير بدي من محمود 148  دولار",
+          "samerPart": 0,
+          "detail": "خصم محمود",
+          "date": "2026-12-22"
+        },
+        {
+          "type": "samer_out",
+          "amt": 3711.5,
+          "desc": "تحويل ألف دولار لسوريا",
+          "samerPart": 0,
+          "detail": "خصم سامر",
+          "date": "2026-12-29"
+        },
+        {
+          "type": "mahmoud_in",
+          "amt": 2564.544,
+          "desc": "تحويل راتب شهر 12",
+          "samerPart": 0,
+          "detail": "لمحمود",
+          "date": "2026-12-31"
+        },
+        {
+          "type": "samer_in",
+          "amt": 12125.956,
+          "desc": "حوالة راتب شهر 12",
+          "samerPart": 0,
+          "detail": "لسامر",
+          "date": "2026-12-31"
+        }
+      ]
     }
   ]
 }

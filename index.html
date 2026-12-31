@@ -151,6 +151,10 @@
             <h3>رصيد محمود</h3>
             <div class="amount" id="mahmoudVal">0.00 درهم</div>
         </div>
+        <div class="card total-card">
+            <h3>دين على محمود لسامر بالدولار</h3>
+            <div class="amount" id="debtVal">-</div>
+        </div>
     </div>
 
     <div class="form">
@@ -160,6 +164,8 @@
             <option value="joint_in">حوالة واردة مشتركة (+)</option>
             <option value="samer_out">خصم / مصروف من سامر (-)</option>
             <option value="mahmoud_out">خصم / مصروف من محمود (-)</option>
+            <option value="debt_add">دين جديد على محمود بالدولار (+)</option>
+            <option value="debt_pay">محمود سدّد من الدين بالدولار (-)</option>
         </select>
         <input type="number" id="amount" placeholder="المبلغ الكلي بالدرهم" step="any">
         <input type="number" id="samerShare" placeholder="حصة سامر من المبلغ المشترك" step="any" style="display: none;">
@@ -187,6 +193,11 @@
             <tbody id="logBody"></tbody>
         </table>
     </div>
+
+    <details class="config-box" id="archiveBox" hidden>
+        <summary style="cursor: pointer; color: var(--accent); font-weight: bold;">🗄️ أرشيف الحسابات القديمة (للعرض فقط)</summary>
+        <div id="archiveBody"></div>
+    </details>
     </div>
 
     <!-- حساب يحيى: محفوظ في data-yahya.json، منفصل عن data.json -->
@@ -263,7 +274,11 @@
     function toggleFields() {
         const type = document.getElementById('opType').value;
         document.getElementById('samerShare').style.display = (type === 'joint_in') ? 'block' : 'none';
+        document.getElementById('amount').placeholder = isDebt(type) ? 'المبلغ بالدولار' : 'المبلغ الكلي بالدرهم';
     }
+
+    // حركات دين محمود بالدولار، ولا تدخل في مجموع الدرهم
+    const isDebt = type => type === 'debt_add' || type === 'debt_pay';
 
     function saveConfig() {
         const u = document.getElementById('ghUsername').value.trim();
@@ -354,12 +369,15 @@
     function updateView() {
         let curSamer = appData.baseSamer;
         let curMahmoud = appData.baseMahmoud;
+        let debt = appData.baseDebtUsd || 0;
 
         appData.entries.forEach(e => {
             if (e.type === 'samer_in') curSamer += e.amt;
             if (e.type === 'mahmoud_in') curMahmoud += e.amt;
             if (e.type === 'samer_out') curSamer -= e.amt;
             if (e.type === 'mahmoud_out') curMahmoud -= e.amt;
+            if (e.type === 'debt_add') debt += e.amt;
+            if (e.type === 'debt_pay') debt -= e.amt;
             if (e.type === 'joint_in') {
                 curSamer += e.samerPart;
                 curMahmoud += (e.amt - e.samerPart);
@@ -370,8 +388,16 @@
         document.getElementById('mahmoudVal').innerText = curMahmoud.toFixed(2) + ' د.إ';
         document.getElementById('totalVal').innerText = (curSamer + curMahmoud).toFixed(2) + ' د.إ';
 
+        document.getElementById('debtVal').innerText = debt.toFixed(2) + ' $';
+        renderArchive();
+
         const tbody = document.getElementById('logBody');
         tbody.innerHTML = '';
+        if (appData.baseDate) {
+            tbody.innerHTML = `
+                <tr><td style="white-space: nowrap;">${formatDate(appData.baseDate)}</td><td>رصيد البداية</td><td>${appData.baseSamer.toFixed(2)}</td><td>لسامر</td><td></td></tr>
+                <tr><td style="white-space: nowrap;">${formatDate(appData.baseDate)}</td><td>دين على محمود (بداية)</td><td style="white-space: nowrap;">${(appData.baseDebtUsd || 0).toFixed(2)} $</td><td>دين محمود</td><td></td></tr>`;
+        }
         // العرض مرتب حسب تاريخ الحركة (الأقدم أولاً)؛ الترتيب المحفوظ في الملف لا يتغير
         // ورقم الحركة الأصلي (idx) يبقى كما هو حتى يحذف زر × الحركة الصحيحة
         const ordered = appData.entries
@@ -382,7 +408,7 @@
             tr.innerHTML = `
                 <td style="white-space: nowrap;">${formatDate(e.date)}</td>
                 <td>${e.desc || '-'}</td>
-                <td>${e.amt.toFixed(2)}</td>
+                <td>${e.amt.toFixed(2)}${isDebt(e.type) ? ' $' : ''}</td>
                 <td>${e.detail}</td>
                 <td style="white-space: nowrap;">
                     <button class="del-btn" style="color: var(--accent);" title="تعديل" onclick="startEdit(${idx})">✎</button>
@@ -390,6 +416,33 @@
                 </td>
             `;
             tbody.appendChild(tr);
+        });
+    }
+
+    // السجلات المغلقة: للعرض فقط ولا تدخل في أي مجموع
+    function renderArchive() {
+        const list = appData.archive || [];
+        const body = document.getElementById('archiveBody');
+        document.getElementById('archiveBox').hidden = !list.length;
+        body.innerHTML = '';
+        list.forEach(a => {
+            const info = document.createElement('p');
+            info.style.cssText = 'color: #94a3b8; font-size: 0.85rem;';
+            info.textContent = `أُغلق في ${formatDate(a.closedOn)}. آخر رصيد في السجل: سامر ${a.finalSamer.toFixed(2)}، محمود ${a.finalMahmoud.toFixed(2)}، المجموع ${(a.finalSamer + a.finalMahmoud).toFixed(2)} د.إ. رصيد البداية: سامر ${a.baseSamer}، محمود ${a.baseMahmoud}`;
+            body.appendChild(info);
+            const table = document.createElement('table');
+            a.entries
+                .map((e, idx) => ({ e, idx }))
+                .sort((x, y) => (x.e.date || '').localeCompare(y.e.date || '') || x.idx - y.idx)
+                .forEach(({ e }) => {
+                    const tr = table.insertRow();
+                    [formatDate(e.date), e.desc || '-', e.amt.toFixed(2), e.detail].forEach((text, i) => {
+                        const td = tr.insertCell();
+                        td.textContent = text;
+                        if (i === 0) td.style.whiteSpace = 'nowrap';
+                    });
+                });
+            body.appendChild(table);
         });
     }
 
@@ -407,6 +460,8 @@
         if (type === 'mahmoud_in') detail = 'لمحمود';
         if (type === 'samer_out') detail = 'خصم سامر';
         if (type === 'mahmoud_out') detail = 'خصم محمود';
+        if (type === 'debt_add') detail = 'دين على محمود';
+        if (type === 'debt_pay') detail = 'سداد من محمود';
         if (type === 'joint_in') detail = `مشترك (${samerPart} لسامر)`;
 
         const date = document.getElementById('opDate').value || todayISO();
